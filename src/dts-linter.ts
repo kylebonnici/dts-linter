@@ -235,10 +235,10 @@ const schema = z.object({
 });
 type SchemaType = z.infer<typeof schema>;
 
-const helpString = `Usage: dts-linter [options]
+const helpString = `Usage: dts-linter [options] [file...]
 
 Options:
-  --file                                          List of input files (can be repeated).
+  --file                                          List of input files (can be repeated, supported for backwards compatibility).
   --filetypes <ext,...>                           Comma-separated list of file extensions to select when --file is not set (default: dts,dtsi,overlay).
   --cwd <path>                                    Set the current working directory.
   --include                                       Paths (absolute or relative to CWD) to resolve includes (default: []).
@@ -269,11 +269,11 @@ Options:
   --help                                          Show help information (default: false).
 
 Example:
-  dts-linter --file file1.dts --file file2.dtsi --format --diagnostics --threads 4`;
+  dts-linter file1.dts file2.dtsi --format --diagnostics --threads 4`;
 
 let argv: SchemaType;
 try {
-  const { values } = parseArgs({
+  const { values, positionals } = parseArgs({
     options: {
       file: { type: "string", multiple: true },
       cwd: { type: "string" },
@@ -306,7 +306,9 @@ try {
       help: { type: "boolean" },
     },
     strict: true,
+    allowPositionals: true,
   });
+  values.file = [...(values.file ?? []), ...positionals];
 
   // Convert string-typed numeric options to numbers; split comma-separated filetypes
   const processedValues = {
