@@ -10,7 +10,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Filenames can now be passed as positional arguments in addition to the existing `--file` option.
 
+### Security
+
+- Update dependency to address:
+  - CVE-2026-137197
+  - CVE-2026-137198
+  - CVE-2026-137199
+
 ## [0.5.3] - 2026-10-27
+
+### Security
 
 - Update dependency to address:
   - CVE-2023-54404

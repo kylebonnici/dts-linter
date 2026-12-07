@@ -60,7 +60,7 @@ function generateLicensesWithTempDeps() {
 		}
 	}
 
-  const prevDependecies = {...(pkg.dependencies || {})}
+  const prevDependencies = {...(pkg.dependencies || {})}
 	pkg.dependencies = {...(pkg.dependencies || {})}
 	Object.assign(pkg.dependencies, allowedDevDeps);
 
@@ -77,8 +77,8 @@ function generateLicensesWithTempDeps() {
 		);
 	} finally {
 		// 3. Restore original package.json
-    pkg.dependencies = prevDependecies;
-		Object.assign(pkg.dependencies, prevDependecies); // Restore prev temporary dependencies  
+    pkg.dependencies = prevDependencies;
+		Object.assign(pkg.dependencies, prevDependencies); // Restore prev temporary dependencies  
 		fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
 	}
 
